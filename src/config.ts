@@ -7,7 +7,7 @@
  */
 export const SHEETS_URL: string =
   (import.meta.env.VITE_SHEETS_URL as string | undefined) ||
-  https://script.google.com/macros/s/AKfycbwggtCnDp554ts9Q4YE9qkNtUwnkEitb99KYljMwwsqD-QYS041ZvDG4oUfFcCaNvga/exec;
+  "https://script.google.com/macros/s/AKfycbwggtCnDp554ts9Q4YE9qkNtUwnkEitb99KYljMwwsqD-QYS041ZvDG4oUfFcCaNvga/exec";
 
 export const EVENT = {
   company: "INTERADORNOS",
