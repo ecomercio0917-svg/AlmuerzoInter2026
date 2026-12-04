@@ -15,9 +15,9 @@ export const EVENT = {
   dateLabel: "Sábado 19 de diciembre",
   timeLabel: "1:30 p. m.",
   placeName: "Barrio Campestre",
-  placeDetail: "Peaje Aeropuerto · Lebrija, Santander",
-  lat: 7.10532,
-  lng: -73.18637,
+    placeDetail: "Junto al Peaje, Autopista Lebrija · Lebrija, Santander",
+  lat: 7.1026939,
+  lng: -73.1845438,
 };
 
 export const MAP_EMBED_URL = `https://maps.google.com/maps?q=${EVENT.lat},${EVENT.lng}&z=15&output=embed`;
