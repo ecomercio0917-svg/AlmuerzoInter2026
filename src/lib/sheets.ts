@@ -24,21 +24,23 @@ export async function sendReservation(payload: Payload): Promise<void> {
       "La página aún no está conectada a Google Sheets. El administrador debe configurar SHEETS_URL (ver LEEME.md)."
     );
   }
-  const body = JSON.stringify(payload);
+  let res: Response;
   try {
-    const res = await fetch(SHEETS_URL, {
+    res = await fetch(SHEETS_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body,
+      body: JSON.stringify(payload),
     });
-    const data = await res.json().catch(() => null);
-    if (data && data.ok === false) throw new Error(data.error || "Google Sheets rechazó la reserva.");
-  } catch (err) {
-    // Si el navegador bloquea la lectura de la respuesta (CORS), se reintenta sin leerla.
-    if (err instanceof TypeError) {
-      await fetch(SHEETS_URL, { method: "POST", mode: "no-cors", body });
-      return;
-    }
-    throw err;
+  } catch {
+    throw new Error("No se pudo conectar con Google Sheets. Revisa tu conexión a internet e inténtalo de nuevo.");
+  }
+  const data = await res.json().catch(() => null);
+  if (!data) {
+    throw new Error(
+      "Google Sheets no respondió como se esperaba. Verifica que el Apps Script esté implementado como Aplicación web con acceso para «Cualquier usuario»."
+    );
+  }
+  if (data.ok !== true) {
+    throw new Error("Google Sheets rechazó la reserva: " + (data.error || "error desconocido"));
   }
 }
