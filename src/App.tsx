@@ -33,7 +33,7 @@ function normalize(people: Person[]): Person[] {
   });
 }
 
-function loadDraft(): { people: Person[]; notes: string } | null {
+function loadDraft(): { people: Person[] } | null {
   try {
     const raw = localStorage.getItem(DRAFT_KEY);
     if (!raw) return null;
@@ -49,7 +49,6 @@ type Status = "idle" | "sending" | "done" | "error";
 export default function App() {
   const draft = useMemo(loadDraft, []);
   const [people, setPeople] = useState<Person[]>(draft?.people ?? [newPerson("trabajador")]);
-  const [notes, setNotes] = useState(draft?.notes ?? "");
   const [picker, setPicker] = useState<Picker>(null);
   const [showErrors, setShowErrors] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
@@ -57,8 +56,8 @@ export default function App() {
   const [sent, setSent] = useState<Payload | null>(null);
 
   useEffect(() => {
-    if (status !== "done") localStorage.setItem(DRAFT_KEY, JSON.stringify({ people, notes }));
-  }, [people, notes, status]);
+    if (status !== "done") localStorage.setItem(DRAFT_KEY, JSON.stringify({ people }));
+  }, [people, status]);
 
   const update = (id: string, patch: Partial<Person>) =>
     setPeople((ps) => normalize(ps.map((p) => (p.uid === id ? { ...p, ...patch } : p))));
@@ -107,16 +106,16 @@ export default function App() {
 
   const buildPayload = (): Payload => ({
     trabajador: worker.name.trim(),
-    observaciones: notes.trim(),
     personas: people.map((p) => {
       const drink = p.drinkId ? DRINK_MAP.get(p.drinkId) : undefined;
+      const observacion = (p.notes ?? "").trim();
       if (p.shareWith) {
         const owner = people.find((o) => o.uid === p.shareWith)!;
         const item = DISHES.get(owner.dishId!)!;
-        return { nombre: p.name.trim(), tipo: TIPO[p.type], plato: `Comparte ${item.name} (con ${owner.name.trim()})`, categoria: item.category, bebida: drink?.name ?? "" };
+        return { nombre: p.name.trim(), tipo: TIPO[p.type], plato: `Comparte ${item.name} (con ${owner.name.trim()})`, categoria: item.category, observacion, bebida: drink?.name ?? "" };
       }
       const dish = DISHES.get(p.dishId!)!;
-      return { nombre: p.name.trim(), tipo: TIPO[p.type], plato: dish.name, categoria: dish.category, bebida: drink?.name ?? "" };
+      return { nombre: p.name.trim(), tipo: TIPO[p.type], plato: dish.name, categoria: dish.category, observacion, bebida: drink?.name ?? "" };
     }),
   });
 
@@ -144,7 +143,6 @@ export default function App() {
 
   const reset = () => {
     setPeople([newPerson("trabajador")]);
-    setNotes("");
     setShowErrors(false);
     setSent(null);
     setStatus("idle");
@@ -170,6 +168,7 @@ export default function App() {
         picadaInfo={myItem?.serves ? { serves: myItem.serves, sharers: sharersOf(p.uid).map(displayName) } : null}
         errors={showErrors ? e : {}}
         onName={(v) => update(p.uid, { name: v })}
+        onNotes={(v) => update(p.uid, { notes: v })}
         onPickDish={() => setPicker({ uid: p.uid, kind: "dish" })}
         onPickDrink={() => setPicker({ uid: p.uid, kind: "drink" })}
         onRemove={p.type === "trabajador" ? undefined : () => removeGuest(p.uid)}
@@ -218,17 +217,6 @@ export default function App() {
               </div>
             </section>
 
-            <section className="mt-10">
-              <StepTitle n={3} title="Observaciones" text="Opcional: alergias, término de la carne o cualquier indicación para el restaurante." />
-              <textarea
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                rows={3}
-                placeholder="Ej.: Mi hija es alérgica al maní. Punta de anca término medio."
-                className="w-full rounded-2xl border border-black/10 bg-white px-4 py-3 shadow-card outline-none focus:border-rosa focus:ring-4 focus:ring-rosa/15"
-              />
-            </section>
-
             <section className="mt-10 rounded-2xl bg-white p-5 shadow-card ring-1 ring-black/5">
               <h3 className="font-display text-lg font-semibold">Resumen de tu reserva</h3>
               <p className="text-sm text-tinta/60">
@@ -247,7 +235,10 @@ export default function App() {
                         {p.name.trim() || <span className="text-tinta/40">Sin nombre</span>}
                         <span className="ml-2 text-xs font-semibold text-tinta/45">{TIPO[p.type]}</span>
                       </span>
-                      <span className={dishName ? "" : "text-tinta/40"}>{dishName ?? "Plato pendiente"}</span>
+                      <span className={dishName ? "" : "text-tinta/40"}>
+                        {dishName ?? "Plato pendiente"}
+                        {p.notes?.trim() && <span className="block text-xs italic text-tinta/55">Obs.: {p.notes.trim()}</span>}
+                      </span>
                       <span className={drinkName ? "" : "text-tinta/40"}>{drinkName ?? "Bebida pendiente"}</span>
                     </li>
                   );
@@ -352,6 +343,7 @@ function Success({ payload, onReset }: { payload: Payload; onReset: () => void }
           <li key={i} className="px-4 py-3">
             <p className="font-bold">{p.nombre} <span className="text-xs font-semibold text-tinta/45">{p.tipo}</span></p>
             <p className="text-tinta/70">{p.plato} · {p.bebida}</p>
+            {p.observacion && <p className="text-xs italic text-tinta/55">Obs.: {p.observacion}</p>}
           </li>
         ))}
       </ul>

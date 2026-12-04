@@ -9,6 +9,8 @@ export interface Person {
   /** Si comparte una picada: uid de la persona que la pidió. */
   shareWith: string | null;
   drinkId: string | null;
+  /** Observación del plato (término, sin cebolla, alergias…) */
+  notes?: string;
 }
 
 export const TYPE_LABEL: Record<PersonType, string> = {
