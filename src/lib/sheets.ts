@@ -5,12 +5,13 @@ export type PersonaPayload = {
   tipo: string;
   plato: string;
   categoria: string;
+  /** Observación del plato de esta persona (opcional) */
+  observacion: string;
   bebida: string;
 };
 
 export type Payload = {
   trabajador: string;
-  observaciones: string;
   personas: PersonaPayload[];
 };
 
