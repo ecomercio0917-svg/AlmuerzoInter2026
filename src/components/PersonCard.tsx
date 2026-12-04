@@ -1,4 +1,4 @@
-import { Baby, Briefcase, Trash2, User, Users, GlassWater, UtensilsCrossed, Info } from "lucide-react";
+import { Baby, Briefcase, Trash2, User, Users, GlassWater, UtensilsCrossed, Info, MessageSquareText } from "lucide-react";
 import type { Person } from "../types";
 import { TYPE_LABEL } from "../types";
 import type { MenuItem } from "../data/menu";
@@ -15,6 +15,7 @@ type Props = {
   picadaInfo?: { serves: number; sharers: string[] } | null;
   errors: { name?: boolean; dish?: boolean; drink?: boolean };
   onName: (v: string) => void;
+  onNotes: (v: string) => void;
   onPickDish: () => void;
   onPickDrink: () => void;
   onRemove?: () => void;
@@ -26,7 +27,7 @@ const STYLE = {
   nino: { badge: "bg-verde-soft text-verde-deep", icon: Baby, ring: "ring-verde/30" },
 };
 
-export function PersonCard({ person, index, dish, drink, sharing, picadaInfo, errors, onName, onPickDish, onPickDrink, onRemove }: Props) {
+export function PersonCard({ person, index, dish, drink, sharing, picadaInfo, errors, onName, onNotes, onPickDish, onPickDrink, onRemove }: Props) {
   const st = STYLE[person.type];
   const Icon = st.icon;
   const isKid = person.type === "nino";
@@ -80,6 +81,24 @@ export function PersonCard({ person, index, dish, drink, sharing, picadaInfo, er
           onClick={onPickDrink}
         />
       </div>
+
+      <label className="mt-4 block">
+        <span className="flex items-center gap-1.5 text-sm font-bold text-tinta/80">
+          <MessageSquareText className="h-4 w-4" /> Observación del plato
+          <span className="font-normal text-tinta/45">(opcional)</span>
+        </span>
+        <input
+          value={person.notes ?? ""}
+          onChange={(e) => onNotes(e.target.value)}
+          maxLength={200}
+          placeholder={
+            isKid
+              ? "Ej.: sin salsa, alergias…"
+              : "Ej.: término medio, sin cebolla, alergias…"
+          }
+          className="mt-1.5 w-full rounded-xl border border-black/10 bg-crema/60 px-4 py-2.5 text-sm outline-none transition focus:border-rosa focus:bg-white focus:ring-4 focus:ring-rosa/15"
+        />
+      </label>
 
       {picadaInfo && (
         <div className="mt-4 flex gap-3 rounded-xl border border-oro/50 bg-oro-soft/40 p-3 text-sm">
