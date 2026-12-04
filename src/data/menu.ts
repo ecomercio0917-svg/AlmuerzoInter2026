@@ -38,10 +38,6 @@ const cat = (name: string, rows: Raw[]): MenuCategory => ({
 /* ─────────────────────────── PLATOS ADULTOS ─────────────────────────── */
 
 export const ADULT_MENU: MenuCategory[] = [
-  cat("Picadas", [
-    ["Picada del Barrio x2", "Jugosas chatas americanas, pechuga a la parrilla, chicharrón, chorizo, mazorca, morcilla, papa amarilla, maduro frito, arepa, cebollitas, guacamole y ají.", "https://images-mini.cluvi.com/KhSXJhq9yp/w_576_KhSXJhq9yp_w_768_lzkrybz7bt_p2033323.jpg", 2],
-    ["Picada del Barrio x4", "Jugosas chatas americanas, pechuga a la parrilla, 300 g de costillas de cerdo, chicharrón, chorizo, mazorca, morcilla, papa amarilla, maduro frito, yuca frita, arepa, cebollitas, guacamole y ají.", "https://images.cluvi.com/cBMcSbxpVV/w_576_cBMcSbxpVV_p1198785.jpg", 4],
-  ]),
   cat("De las brasas", [
     ["Sobrebarriga del Barrio", "Deliciosa sobrebarriga de 350 g, ternizada y asada al carbón con todo el sabor santandereano, acompañada de papa a la francesa o yuca y ensalada.", "https://images.cluvi.com/Uw5U1WDaan/w_576_Uw5U1WDaan_p1008428.jpg"],
     ["Tomahawk de cerdo", "Característico corte tomahawk asado a la parrilla, bañado con mantequilla clarificada de ajo rostizado, pepperoncini y romero. Acompañado de papas a la francesa y ensalada especial.", "https://images.cluvi.com/DRBzWuTHMg/w_576_DRBzWuTHMg_p1230410.jpg"],
@@ -101,6 +97,10 @@ export const ADULT_MENU: MenuCategory[] = [
     ["Pasta de Salmón", "Spaghetti artesanal con trozos de salmón canadiense y salsa beurre blanc, con queso parmesano, acompañado de focaccia.", "https://images.cluvi.com/c3vBIjxzGU/w_576_c3vBIjxzGU_p1211185-2.jpg"],
     ["Lasagna Mixta", "Láminas de pasta rellenas de ragú de res, pollo a la cacciatore, jamón york, tocineta ahumada, salsa napolitana y bechamel, gratinada con mozzarella y parmesano. Con focaccia artesanal.", "https://images.cluvi.com/mZrIo6AVm6/w_576_mZrIo6AVm6_p1180970.jpg"],
     ["Lasagna Bolognesa", "Láminas de pasta rellenas de ragú de res, jamón york, tocineta ahumada, salsa napolitana y bechamel, gratinada con mozzarella y parmesano. Con focaccia artesanal.", "https://images.cluvi.com/7La9WZByfm/w_576_7La9WZByfm_lasana.jpeg"],
+  ]),
+  cat("Picadas", [
+    ["Picada del Barrio x2", "Jugosas chatas americanas, pechuga a la parrilla, chicharrón, chorizo, mazorca, morcilla, papa amarilla, maduro frito, arepa, cebollitas, guacamole y ají.", "https://images-mini.cluvi.com/KhSXJhq9yp/w_576_KhSXJhq9yp_w_768_lzkrybz7bt_p2033323.jpg", 2],
+    ["Picada del Barrio x4", "Jugosas chatas americanas, pechuga a la parrilla, 300 g de costillas de cerdo, chicharrón, chorizo, mazorca, morcilla, papa amarilla, maduro frito, yuca frita, arepa, cebollitas, guacamole y ají.", "https://images.cluvi.com/cBMcSbxpVV/w_576_cBMcSbxpVV_p1198785.jpg", 4],
   ]),
 ];
 
