@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-crema text-tinta font-sans antialiased;
+}
+
+/* Destellos dorados */
+@keyframes twinkle {
+  0%, 100% { opacity: .25; transform: scale(.55) rotate(0deg); }
+  45%      { opacity: 1;   transform: scale(1) rotate(12deg); }
+  60%      { opacity: .9;  transform: scale(.92) rotate(18deg); }
+}
+.sparkle {
+  position: absolute;
+  transform-origin: center;
+  animation: twinkle 3.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 221, 120, .9)) drop-shadow(0 0 10px rgba(212, 175, 55, .6));
+  pointer-events: none;
+}
+
+/* Moños: sombra suave sobre el fondo */
+.bow { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .45)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle { animation: none; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }

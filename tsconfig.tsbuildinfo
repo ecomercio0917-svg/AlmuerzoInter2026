@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/config.ts","./src/main.tsx","./src/types.ts","./src/components/eventinfo.tsx","./src/components/header.tsx","./src/components/menupicker.tsx","./src/components/personcard.tsx","./src/data/menu.ts","./src/lib/sheets.ts"],"version":"5.9.3"}
